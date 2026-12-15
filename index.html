@@ -1,0 +1,767 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>JavaScript Lab | Vedanti</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+  --forest: #142b25;
+  --forest-light: #1d3b32;
+  --cream: #f5f2eb;
+  --paper: #fffefa;
+  --copper: #c18b58;
+  --text: #25352f;
+  --muted: #89938c;
+  --line: #e9e6df;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+}
+
+/* MAIN LAYOUT */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+}
+
+/* HEADER */
+
+header {
+  height: 66px;
+  flex-shrink: 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 25px;
+  z-index: 5;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.logo {
+  height: 37px;
+  width: 37px;
+  background: var(--forest);
+  color: var(--copper);
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.brand-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  color: var(--forest);
+  letter-spacing: -.4px;
+}
+
+.brand-sub {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.author {
+  font-size: 12px;
+  color: #778078;
+}
+
+.author strong {
+  color: var(--forest);
+}
+
+.fullscreen {
+  padding: 9px 15px;
+  color: white;
+  background: var(--forest);
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: .25s;
+}
+
+.fullscreen:hover {
+  background: var(--copper);
+  color: #fff;
+}
+
+/* WORKSPACE */
+
+.workspace {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 285px;
+  flex-shrink: 0;
+  background: var(--forest);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding: 23px 16px 15px;
+  overflow-y: auto;
+}
+
+.sidebar-top {
+  padding: 0 9px 18px;
+  border-bottom: 1px solid rgba(255,255,255,.10);
+  margin-bottom: 17px;
+}
+
+.sidebar-label {
+  color: #c18b58;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.sidebar-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  color: #f7f2e8;
+}
+
+.sidebar-info {
+  margin-top: 6px;
+  color: #9eafa5;
+  font-size: 11px;
+}
+
+/* SEARCH */
+
+.search-box {
+  position: relative;
+  margin: 0 4px 17px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 11px 12px 11px 35px;
+  border-radius: 7px;
+  outline: none;
+  border: 1px solid rgba(255,255,255,.13);
+  background: rgba(255,255,255,.07);
+  color: white;
+  font-family: inherit;
+  font-size: 12px;
+  transition: .2s;
+}
+
+.search-box input::placeholder {
+  color: #9aaca2;
+}
+
+.search-box input:focus {
+  border-color: var(--copper);
+  background: rgba(255,255,255,.10);
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 9px;
+  color: #b4c0b8;
+  font-size: 15px;
+}
+
+/* SECTION LABEL */
+
+.list-label {
+  padding: 0 10px;
+  margin-bottom: 9px;
+  color: #8fa298;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+/* NAVIGATION */
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  min-height: 46px;
+  color: #bdc9c0;
+  text-decoration: none;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  transition: .22s ease;
+  overflow: hidden;
+}
+
+.nav-link:hover {
+  background: rgba(255,255,255,.07);
+  color: white;
+  transform: translateX(3px);
+}
+
+.nav-link.active {
+  background: #f5f2eb;
+  color: var(--forest);
+  border-color: #e5d5bf;
+  box-shadow: 0 4px 12px rgba(0,0,0,.12);
+}
+
+.num {
+  min-width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: rgba(255,255,255,.09);
+  color: #d3b18a;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.nav-link.active .num {
+  color: white;
+  background: var(--forest);
+}
+
+.topic-icon {
+  width: 19px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.topic-name {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.nav-link.active .topic-name {
+  font-weight: 700;
+}
+
+.no-results {
+  display: none;
+  padding: 15px 10px;
+  text-align: center;
+  color: #b7c5bc;
+  font-size: 12px;
+}
+
+/* SIDEBAR FOOTER */
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 16px 9px 2px;
+  border-top: 1px solid rgba(255,255,255,.10);
+}
+
+.footer-line {
+  display: flex;
+  justify-content: space-between;
+  color: #a6b5ac;
+  font-size: 10px;
+  margin-bottom: 9px;
+}
+
+.progress {
+  height: 4px;
+  background: rgba(255,255,255,.12);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--copper);
+  border-radius: 10px;
+}
+
+/* PREVIEW AREA */
+
+.main {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  padding: 15px;
+  background: var(--cream);
+  display: flex;
+}
+
+.preview {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: white;
+  border: 1px solid #e4e0d8;
+  border-radius: 9px;
+  box-shadow: 0 5px 24px rgba(36,45,37,.07);
+}
+
+/* SMALL PREVIEW TOOLBAR */
+
+.preview-bar {
+  height: 38px;
+  flex: 0 0 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  background: #faf9f6;
+  border-bottom: 1px solid #eae7e0;
+}
+
+.window-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.dot1 { background: #d98c7d; }
+.dot2 { background: #d9b46e; }
+.dot3 { background: #80a98c; }
+
+.file-name {
+  color: #92968f;
+  font-size: 10px;
+  font-family: monospace;
+}
+
+.preview-tag {
+  font-size: 9px;
+  color: #8a938b;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+/* ACTUAL IFRAME */
+
+iframe {
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  min-height: 0;
+  border: none;
+  background: white;
+}
+
+/* SCROLLBAR */
+
+.sidebar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: #456256;
+  border-radius: 10px;
+}
+
+@media(max-width: 800px) {
+
+  body {
+    height: auto;
+    min-height: 100vh;
+    overflow: auto;
+  }
+
+  .app {
+    min-height: 100vh;
+    height: auto;
+  }
+
+  header {
+    padding: 12px 15px;
+    height: auto;
+    min-height: 65px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .brand-name {
+    font-size: 16px;
+  }
+
+  .header-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .workspace {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    max-height: 260px;
+    padding: 15px;
+  }
+
+  .sidebar-top {
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+  }
+
+  .sidebar-title {
+    font-size: 19px;
+  }
+
+  .main {
+    height: 75vh;
+    min-height: 450px;
+    padding: 10px;
+  }
+}
+
+@media(max-width: 480px) {
+  .author {
+    font-size: 10px;
+  }
+
+  .fullscreen {
+    padding: 8px 10px;
+    font-size: 10px;
+  }
+
+  .preview-tag {
+    display: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- HEADER -->
+
+  <header>
+
+    <div class="brand">
+      <div class="logo">J</div>
+
+      <div>
+        <div class="brand-name">JavaScript Lab</div>
+        <div class="brand-sub">Practical Collection</div>
+      </div>
+    </div>
+
+    <div class="header-right">
+
+      <div class="author">
+        Developed by <strong>Vedanti</strong> · BCA 3rd Sem
+      </div>
+
+      <a
+        href="assignments/Ass1.html"
+        target="_blank"
+        rel="noopener"
+        class="fullscreen"
+        id="newTabLink"
+      >
+        Open Fullscreen ↗
+      </a>
+
+    </div>
+
+  </header>
+
+
+  <!-- WORKSPACE -->
+
+  <div class="workspace">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+      <div class="sidebar-top">
+        <div class="sidebar-label">My Portfolio</div>
+        <div class="sidebar-title">Assignments</div>
+        <div class="sidebar-info">JavaScript practical programs</div>
+      </div>
+
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search assignment..."
+          autocomplete="off"
+        >
+      </div>
+
+      <div class="list-label">All Programs · 13</div>
+
+      <nav class="nav-list" id="sidebar">
+
+        <a class="nav-link active" href="assignments/Ass1.html" target="MAP">
+          <span class="num">01</span>
+          <span class="topic-icon">📅</span>
+          <span class="topic-name">Leap Year Checker</span>
+        </a>
+
+        <a class="nav-link" href="assignments/Ass2.html" target="MAP">
+          <span class="num">02</span>
+          <span class="topic-icon">🔢</span>
+          <span class="topic-name">Armstrong Number Finder</span>
+        </a>
+
+        <a class="nav-link" href="assignments/Ass3.html" target="MAP">
+          <span class="num">03</span>
+          <span class="topic-icon">♟️</span>
+          <span class="topic-name">Chess Board Layout</span>
+        </a>
+
+        <a class="nav-link" href="assignments/Ass4.html" target="MAP">
+          <span class="num">04</span>
+          <span class="topic-icon">📋</span>
+          <span class="topic-name">Student Details Table</span>
+        </a>
+
+        <a class="nav-link" href="assignments/Ass5.html" target="MAP">
+          <span class="num">05</span>
+          <span class="topic-icon">📊</span>
+          <span class="topic-name">Array Min &amp; Max Finder</span>
+        </a>
+
+        <a class="nav-link" href="assignments/Ass6.html" target="MAP">
+          <span class="num">06</span>
+          <span class="topic-icon">🔤</span>
+          <span class="topic-name">Alphabetical String Sort</span>
+        </a>
+
+        <a class="nav-link" href="assignments/Ass7.html" target="MAP">
+          <span class="num">07</span>
+          <span class="topic-icon">🔐</span>
+          <span class="topic-name">Password Strength Checker</span>
+        </a>
+
+        <a class="nav-link" href="assignments/Ass8.html" target="MAP">
+          <span class="num">08</span>
+          <span class="topic-icon">🎨</span>
+          <span class="topic-name">Dynamic Style Customizer</span>
+        </a>
+
+        <a class="nav-link" href="assignments/Ass9.html" target="MAP">
+          <span class="num">09</span>
+          <span class="topic-icon">📝</span>
+          <span class="topic-name">Student Form Popup</span>
+        </a>
+
+        <a class="nav-link" href="assignments/Ass10.html" target="MAP">
+          <span class="num">10</span>
+          <span class="topic-icon">🧩</span>
+          <span class="topic-name">String Combinations</span>
+        </a>
+
+        <a class="nav-link" href="assignments/Ass11.html" target="MAP">
+          <span class="num">11</span>
+          <span class="topic-icon">🧭</span>
+          <span class="topic-name">Horizontal Menu Bar</span>
+        </a>
+
+        <a class="nav-link" href="assignments/Ass12.html" target="MAP">
+          <span class="num">12</span>
+          <span class="topic-icon">🖱️</span>
+          <span class="topic-name">Image Mouse Events</span>
+        </a>
+
+        <a class="nav-link" href="assignments/Ass13.html" target="MAP">
+          <span class="num">13</span>
+          <span class="topic-icon">🔁</span>
+          <span class="topic-name">Hover Number Patterns</span>
+        </a>
+
+      </nav>
+
+      <div class="no-results" id="noResults">
+        No assignments found.
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="footer-line">
+          <span>Collection Status</span>
+          <span>13 / 13</span>
+        </div>
+
+        <div class="progress">
+          <div class="progress-fill"></div>
+        </div>
+      </div>
+
+    </aside>
+
+
+    <!-- LARGE PREVIEW AREA -->
+
+    <main class="main">
+
+      <div class="preview">
+
+        <div class="preview-bar">
+
+          <div class="window-dots">
+            <span class="dot dot1"></span>
+            <span class="dot dot2"></span>
+            <span class="dot dot3"></span>
+          </div>
+
+          <div class="file-name" id="fileLabel">
+            Assignment / Assignment 1.html
+          </div>
+
+          <div class="preview-tag">
+            LIVE PREVIEW
+          </div>
+
+        </div>
+
+        <iframe
+          src="assignments/Ass1.html"
+          name="MAP"
+          title="Assignment Preview"
+        ></iframe>
+
+      </div>
+
+    </main>
+
+  </div>
+
+</div>
+
+
+<script>
+
+const links = document.querySelectorAll(".nav-link");
+const fileLabel = document.getElementById("fileLabel");
+const newTabLink = document.getElementById("newTabLink");
+const assignmentFrame = document.querySelector("iframe");
+const searchInput = document.getElementById("searchInput");
+const noResults = document.getElementById("noResults");
+
+
+// ASSIGNMENT NAVIGATION
+
+links.forEach((link) => {
+
+  link.addEventListener("click", (event) => {
+
+    event.preventDefault();
+
+    const path = link.getAttribute("href");
+
+    assignmentFrame.src = path;
+
+    fileLabel.textContent = path.replaceAll("/", " / ");
+
+    newTabLink.href = path;
+
+    links.forEach((item) => {
+      item.classList.remove("active");
+    });
+
+    link.classList.add("active");
+
+  });
+
+});
+
+
+// SEARCH ASSIGNMENTS
+
+searchInput.addEventListener("input", () => {
+
+  const searchValue = searchInput.value.toLowerCase().trim();
+
+  let visibleCount = 0;
+
+  links.forEach((link) => {
+
+    const assignmentName =
+      link.querySelector(".topic-name").textContent.toLowerCase();
+
+    const assignmentNumber =
+      link.querySelector(".num").textContent.toLowerCase();
+
+    const matches =
+      assignmentName.includes(searchValue) ||
+      assignmentNumber.includes(searchValue);
+
+    link.style.display = matches ? "flex" : "none";
+
+    if (matches) {
+      visibleCount++;
+    }
+
+  });
+
+  noResults.style.display = visibleCount === 0 ? "block" : "none";
+
+});
+
+</script>
+
+</body>
+</html>
